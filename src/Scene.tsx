@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Float, Icosahedron, MeshDistortMaterial, Stars, Torus } from '@react-three/drei';
+
+function OrbitalScene(){const [g,setG]=useState<any>(null);useFrame((state,delta)=>{if(!g)return;g.rotation.y+=delta*.055;g.rotation.x=Math.sin(state.clock.elapsedTime*.18)*.08;g.position.y=Math.sin(state.clock.elapsedTime*.32)*.08});return <group ref={setG}><Float speed={1.1} rotationIntensity={.12} floatIntensity={.18}><Torus args={[1.8,.006,8,180]} rotation={[1.05,.2,.1]}><meshBasicMaterial color="#7cecff" transparent opacity={.56}/></Torus><Torus args={[2.15,.004,8,180]} rotation={[.4,1.1,.2]}><meshBasicMaterial color="#a58cff" transparent opacity={.38}/></Torus><Icosahedron args={[.72,2]} position={[.95,.2,.25]}><MeshDistortMaterial color="#182b3d" emissive="#1b7892" emissiveIntensity={.55} roughness={.28} metalness={.7} distort={.18} speed={1.1}/></Icosahedron></Float></group>}
+
+export default function Scene(){return <div className="scene-canvas" aria-hidden="true"><Canvas camera={{position:[0,0,6],fov:46}} dpr={[1,1.5]} gl={{alpha:true,antialias:true}}><ambientLight intensity={.8}/><pointLight position={[3,2,4]} intensity={18} color="#5ce6ff"/><pointLight position={[-3,-1,2]} intensity={10} color="#9673ff"/><Stars radius={45} depth={22} count={700} factor={2} saturation={.25} fade speed={.25}/><OrbitalScene/></Canvas></div>}
